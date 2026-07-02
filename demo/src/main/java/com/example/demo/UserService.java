@@ -1,10 +1,10 @@
 package com.example.demo;
 
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
-
 import java.util.List;
 import java.util.Optional;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
 @Service
 public class UserService {
@@ -44,6 +44,17 @@ public class UserService {
             throw new RuntimeException("Email already exists: " + user.getEmail());
         }
         return userRepository.save(user);
+    }
+
+    // Create multiple users (Bulk insert)
+    public List<UserEntity> createMultipleUsers(List<UserEntity> users) {
+        // Check for duplicate emails
+        for (UserEntity user : users) {
+            if (userRepository.existsByEmail(user.getEmail())) {
+                throw new RuntimeException("Email already exists: " + user.getEmail());
+            }
+        }
+        return userRepository.saveAll(users);
     }
 
     // Update user
